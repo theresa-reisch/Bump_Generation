@@ -1,0 +1,48 @@
+# Step 1: python sample_functions.py --config config.yaml
+functions:
+  output_dir: output/functions
+  seed: 42
+  number_of_samples: 1000        # total, split evenly over the functions below
+  background_functions:          # any function in functions.py that has a matching *_params
+  - exponential
+  - linear
+  - one_over_x
+  - one_over_x_squared
+  - one_over_x_cubed
+  - one_over_x_to_4th
+  - one_over_x_to_nth
+  - parabola_half
+  - ln_negative
+  - cos_quarter
+  - cosh_half
+  ranges:                        # each histogram draws its own values uniformly from these
+    nbins: [30, 100]             # number of bins in [min, max)
+    x: [1, 4000]                 # x range of the histogram lies inside this
+    y_min: [0.1, 1]              # bin content at the last bin
+    y_max: [3, 1000000]          # bin content at the first bin
+  rescale_minimum: 1             # bend each curve so its minimum is this (0 = off)
+
+# Step 2: python generate.py --config config.yaml
+generate:
+  input_paths: [output/functions]
+  output_dir: output/generated
+  seed: 1
+  pool: 4                        # number of parallel processes
+  number_of_samples: 2000        # backgrounds are repeated (with new fluctuations) to reach this
+  percent_with_signal: 1.0       # fraction of histograms with an injected signal (0 to 1)
+  z_range: [1, 10]               # wanted significance of the injected signal
+  edge: [0, 1]                   # signal position, as a fraction of the histogram length
+  inject_at_bin_center: false    # if false, the signal is shifted randomly by up to half a bin
+  injected_signal:               # signal put into the data (see signals.py)
+    function: gaussian
+    width: 1.0                   # in units of the local bin width
+  # Crystal Ball example; a [lo, hi] list is drawn uniformly per histogram:
+  # injected_signal:
+  #   function: crystal_ball
+  #   width: 1.0
+  #   parameters:
+  #     beta: [0.2, 2]
+  #     m: 2
+  hypothesis_signal:             # signal shape used for the Z-scan
+    function: gaussian
+    width: 1.0
