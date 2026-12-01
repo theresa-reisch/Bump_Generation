@@ -13,8 +13,6 @@ It makes simulated histograms in two steps:
    experiment. Then, for every bin, it computes how significant a bump at that position
    would be. This per-bin significance `true_z` is what the network learns to predict.
 
-These are the first two steps of the BumpNet analysis (ATLAS, ANA-EXOT-2023-18).
-
 ---
 
 ## 1. Get the code
@@ -66,8 +64,8 @@ python generate.py --config config.yaml --number_of_samples 100
 ```
 
 > **On a computing cluster:** do not run these on the login node. Run them on a compute
-> node instead. On the Geneva (SLURM) cluster, for example:
-> `srun --partition=shared-cpu --time=00:30:00 --mem=4G --cpus-per-task=4 python generate.py --config config.yaml`
+> node instead. On a SLURM cluster, for example:
+> `srun --time=00:30:00 --mem=4G --cpus-per-task=4 python generate.py --config config.yaml`
 
 ## 4. Look at the output
 
