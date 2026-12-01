@@ -1,7 +1,7 @@
 # Bump Generation
 
-This code makes the training data for a "bump hunter": a neural network that looks for
-a new particle as a small bump on top of a smoothly falling mass spectrum.
+This code makes simulated mass spectra in which a new particle shows up as a small bump
+on top of a smoothly falling background.
 
 It makes simulated histograms in two steps:
 
@@ -11,7 +11,7 @@ It makes simulated histograms in two steps:
 2. **Pseudo-data** (`generate.py`) adds a signal bump of a chosen significance on top
    of each background and applies random Poisson fluctuations, as in a real counting
    experiment. Then, for every bin, it computes how significant a bump at that position
-   would be. This per-bin significance `true_z` is what the network learns to predict.
+   would be. This per-bin significance is saved as `true_z`.
 
 ---
 
@@ -106,7 +106,7 @@ and `true_z` just follows the random fluctuations.
 | File | Contents |
 |---|---|
 | `bin_content.npy` | pseudo-data: integer event counts per bin |
-| `true_z.npy` | significance of a bump at each bin (the training target) |
+| `true_z.npy` | significance of a bump at each bin |
 | `background.npy` | the smooth background the data were drawn from |
 | `signal_shape.npy` | shape of the injected signal, normalised to 1 (multiply by mu to get events) |
 | `wanted_z_and_mu.npy` | `[wanted Z, mu]` per histogram; mu = 0 means no signal |

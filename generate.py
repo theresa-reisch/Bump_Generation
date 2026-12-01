@@ -4,7 +4,7 @@ For every background histogram (repeated to reach number_of_samples):
   1. pick a signal position and a wanted significance Z,
   2. find the signal strength mu that gives that Z on the un-fluctuated background,
   3. Poisson-fluctuate background + mu * signal  -> bin_content (the "data"),
-  4. scan a signal hypothesis over every bin and compute its Z  -> true_z (the training target).
+  4. scan a signal hypothesis over every bin and compute its Z  -> true_z.
 
 Usage: python generate.py --config config.yaml
 """
@@ -99,7 +99,7 @@ def generate(config):
 
     save(config["output_dir"], config,
          bin_content=[results[i][0] for i in keep],                 # pseudo-data
-         true_z=[results[i][2] for i in keep],                      # Z-scan target
+         true_z=[results[i][2] for i in keep],                      # Z-scan
          wanted_z_and_mu=np.array([[wanted_z[i], results[i][1]] for i in keep]),
          signal_shape=[results[i][3] for i in keep],                # normalised injected signal
          background=[backgrounds[i] for i in keep],                 # true (smooth) background
