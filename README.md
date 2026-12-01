@@ -63,10 +63,6 @@ python sample_functions.py --config config.yaml --number_of_samples 50
 python generate.py --config config.yaml --number_of_samples 100
 ```
 
-> **On a computing cluster:** do not run these on the login node. Run them on a compute
-> node instead. On a SLURM cluster, for example:
-> `srun --time=00:30:00 --mem=4G --cpus-per-task=4 python generate.py --config config.yaml`
-
 ## 4. Look at the output
 
 Each output file is a NumPy `.npy` file with one entry per histogram. The histograms
